@@ -58,7 +58,7 @@ As introduced at the beginning, JSX just brings an XML-like syntax sugar to Java
     const myComponent = <MyComponent />;
     ```
 
-4. The value of an attribute whose value is omitted will be `true`. So,
+4. An attribute whose value is omitted will be `true`. So,
 
     ```jsx
     const input = <input autofocused />;
