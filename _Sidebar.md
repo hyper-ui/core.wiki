@@ -1,5 +1,5 @@
 # @hyper-ui/core
 
-- [Hone Page](Home)
+- [Home Page](Home)
 - [API Reference](API)
 - [JSX Usage](JSX)
