@@ -54,7 +54,7 @@ This optional option tells the owner virtual node. You may need this to link vir
 
 ### renderOptions.context
 
-This is an optional option which can be a [store object](#store) representing the initial context. (You may not need this parameter in most cases because you can use [`renderOptions.defaultContext`](renderoptionsdefaultcontext) to set initial context value pairs.)
+This is an optional option which can be a [store object](#store-object) representing the initial context. (You may not need this parameter in most cases because you can use [`renderOptions.defaultContext`](renderoptionsdefaultcontext) to set initial context value pairs.)
 
 ### renderOptions.defaultContext
 
@@ -202,7 +202,7 @@ This is an array of strings telling the prop names that don't need comparing. (T
 
 This method creates a new store and returns it. You don't need to know this method in most cases, but you should know the store objects it returns.
 
-### Store
+### Store Object
 
 Each store object stores some value pairs. The `store` argument and the `context` argument you receive in [`description`](#desc) methods are all store objects. A store object has the following methods for you to manage the values stored in it:
 
