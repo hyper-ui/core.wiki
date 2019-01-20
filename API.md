@@ -293,7 +293,7 @@ This method deletes some elements of the matching array and if necessary, adds s
 function handle(name: any, handler?: null | (this: Store, ...args: any[]) => any): this;
 ```
 
-This method sets the handler of `name` if `handler` is not falsy, or otherwise deletes it. The `handler` should receive arguments appended to `store.trigger` and handle the action. (The `this` pointer of `handler` will be bound to the store.)
+This method sets the handler of `name` if `handler` is not falsy, or otherwise deletes it. The `handler` should receive arguments appended to `store.trigger` and handle the action. (The `this` pointer of `handler` will be bound to the store so that you can interact with it by calling methods like `this.set`.)
 
 ### store.getHandler
 
@@ -309,7 +309,7 @@ This methods returns the handler of `name`.
 function trigger (name: any, ...args: any[]): any;
 ```
 
-This method triggers the handler of `name`, passes appended arguments to it, and returns what it returns. (`undefined` will be returned if there is no such a handler.)
+This method invokes the handler of `name` with appended arguments and returns what it returns. (`undefined` will be returned if there is no such a handler.)
 
 ## HUI.defer
 
@@ -324,7 +324,7 @@ One use case is doing DOM manipulations after the DOM objects are completely rea
 ```jsx
 // Define a component which renders an auto-focused input
 const AutofocusedInput = HUI.define('AutofocusedInput', {
-    render: function (props, store) {
+    render(props, store) {
         // Defer the DOM manipulations
         HUI.defer(function () {
             // The input element is in the document now
@@ -338,7 +338,7 @@ const AutofocusedInput = HUI.define('AutofocusedInput', {
 
 ## HUI.Fragment
 
-This is a symbol standing for `fragment`s which make it easier for you to render several things without adding an extra wrapper. They are usually useful in `JSX` usage, e.g.:
+This is a symbol standing for `fragment`s which make it easier for you to render several things without adding an extra wrapper. They are usually useful in `JSX` usage:
 
 ```jsx
 render(props) {
@@ -360,17 +360,23 @@ This is a symbol standing for `portal`s. `Portal`s let you render something else
 HUI.define('DialogWindow', {
     // Declare `on` as a state
     state: ['on'],
-    // Initializing callback
-    init: function (props, store) {
-        // Set default state
-        store.set('on', false);
+    // Handlers
+    storeHandlers: {
+        toggle() {
+            this.toggle('on');
+        }
     },
-    render: function (props, store) {
+    // Default store value
+    defaultStore: {
+        on: false
+    },
+    // Renderer
+    render(props, store) {
         return (
             <HUI.Fragment>
                 {/* A toggle button */}
-                <button onclick={() => store.toggle('on')}>Toggle dialog</button>
-                {/* a paragraph somewhere else if state `on` is true */}
+                <button onclick={store.getHandler('toggle')}>Toggle</button>
+                {/* A paragraph somewhere else if state `on` is true */}
                 {store.get('on') && (
                     <HUI.Portal>
                         <p style="color: blue;">[Dialog window]</p>
