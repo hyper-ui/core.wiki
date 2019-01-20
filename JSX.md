@@ -61,13 +61,13 @@ As introduced at the beginning, JSX just brings an XML-like syntax sugar to Java
 4. An attribute whose value is omitted will be set to `true`. So,
 
     ```jsx
-    const input = <input autofocused />;
+    const input = <input autofocus />;
     ```
 
     is equal to
 
     ```jsx
-    const input = <input autofocused={true} />;
+    const input = <input autofocus={true} />;
     ```
 
 ## Transpile
