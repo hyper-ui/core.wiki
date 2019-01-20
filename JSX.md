@@ -58,13 +58,13 @@ As introduced at the beginning, JSX just brings an XML-like syntax sugar to Java
     const myComponent = <MyComponent />;
     ```
 
-4. An attribute whose value is omitted will be `true`. So,
+4. An attribute whose value is omitted will be set to `true`. So,
 
     ```jsx
     const input = <input autofocused />;
     ```
 
-    equals to
+    is equal to
 
     ```jsx
     const input = <input autofocused={true} />;
@@ -76,7 +76,7 @@ JSX is just a syntax sugar and it can not be directly run in browsers like plain
 
 ### Babel
 
-Babel is a compiler for next generation JavaScript. It can also transform JSX syntax with plugins.
+Babel is a compiler for next generation JavaScript. It can also transform JSX syntax with a plugin.
 
 1. Install babel.
 
@@ -88,17 +88,21 @@ Babel is a compiler for next generation JavaScript. It can also transform JSX sy
 
 3. Set your `.babelrc` like this:
 
-    ```json
+    ```json5
     {
+        // ...
         "plugins": [
+            // ...
             [
                 "@babel/plugin-transform-react-jsx",
                 {
                     "pragma": "HUI",
                     "pragmaFrag": "HUI.Fragment"
                 }
-            ]
-        ]
+            ],
+            // ...
+        ],
+        // ...
     }
     ```
 
