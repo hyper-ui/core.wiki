@@ -52,7 +52,7 @@ You can just easily include it and start writing the code of your app because it
 
 ### CDN
 
-1. Include one of the following script tags in your HTML file: (If you want a specified version, just replace `latest` with that. For more information, visit [www.jsdelivr.com](https://www.jsdelivr.com/) or [unpkg.com](https://unpkg.com/).)
+1. Include one of the following script tags in your HTML file:
 
     via jsdelivr:
 
@@ -68,9 +68,13 @@ You can just easily include it and start writing the code of your app because it
 
 2. Access the APIs via the `HUI` global.
 
+If you want a specified version, just replace `latest` with that in the url. By the way, it is recommended to use a specified version in production.
+
+For more information about these two CDN sites, visit [www.jsdelivr.com](https://www.jsdelivr.com) or [unpkg.com](https://unpkg.com).
+
 ## Env Requirements
 
-This lib depends on some features such as `Map`, `Symbol`, `array.includes` and so on. So, if you want to use it in some old browsers, consider including some polyfills. For instance, include [`hpolyfill`](https://github.com/huang2002/hpolyfill/) by putting one of the following script tags in your HTML: (it should be put before the script tag of this lib)
+This lib depends on some features such as `Map`, `Symbol`, `array.includes` and so on. So, if you want to use it in some old browsers, consider including some polyfills. For instance, include [`hpolyfill`](https://github.com/huang2002/hpolyfill) by putting one of the following script tags in your HTML: (It should be put before other script tags.)
 
 via jsdelivr:
 
@@ -94,7 +98,7 @@ or via unpkg:
 
 ## TODO Example
 
-Here is a TODO app example:
+Here is a todo app example:
 
 ```js
 // Define the editor
