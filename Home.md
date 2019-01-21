@@ -27,7 +27,7 @@ To create interactive UIs, just define simple components for each state in your 
 
 ### Simple
 
-You can just easily include it and start writing the code of you app because it can be just plain JavaScript.
+You can just easily include it and start writing the code of your app because it can be just plain JavaScript.
 
 ## Usage
 
