@@ -1,6 +1,6 @@
 # API Reference
 
-Here is the API reference.
+Here is the API reference for `@hyper-ui/core`.
 
 ## HUI
 
@@ -8,11 +8,11 @@ Here is the API reference.
 function HUI(type: any, properties?: object, ...children: any[]): HNode;
 ```
 
-This is the default export of this lib, or the only global exported if you include the UMD module in your HTML file. You can call this to create virtual nodes(called `HNode`s in this lib). This is also used as the JSX factory function.
+This is the default export of this package, or the only global exported if you include the UMD module in your HTML file. You can call this to create virtual nodes(called `HNode`s in this lib). This function can also be used as the JSX factory.
 
 ### type
 
-The first argument should be either a string or a symbol telling the type of the virtual node (quite like element tags in HTML). If the type has been [defined](#define) as a custom component, then what the [`render`](#descrender) method of the description returns will be rendered. Otherwise, it is used to specify the tag of the element which will be rendered.
+The first argument should be either a string or a symbol telling the type of the virtual node (quite like element tags in HTML). If the type has been [defined](#define) as a custom component, then what the [`render`](#descrender) method of its description returns will be rendered. Otherwise, it is used to specify the tag of the element which will be rendered.
 
 ### properties
 
@@ -64,7 +64,7 @@ This is an optional object that represents default context value pairs.
 
 This optional object tells the [handlers](#storehandle) which should be added to the context.
 
-### rendering rules
+### Rendering rules
 
 Here are the rendering rules:
 
@@ -141,7 +141,7 @@ function catch(this: HNode, err: any, props: object, store: Store, context: Stor
 
 This property is an optional function. It will be called when something goes wrong with the component. The first argument will be the error. In addition, what it returns will be rendered so that you can show some error messages. (Errors in `clear` will be printed in console instead of being passed to this method.)
 
-#### arguments explanation
+#### Arguments explanation
 
 ##### this
 
@@ -328,12 +328,12 @@ One use case is doing DOM manipulations after the DOM objects are completely rea
 // Define a component which renders an auto-focused input
 const AutofocusedInput = HUI.define('AutofocusedInput', {
     render(props, store) {
-        // Defer the DOM manipulations
+        // Defer the DOM manipulation
         HUI.defer(function () {
             // The input element is in the document now
             store.get('input').focus();
         });
-        // Render an input and stores its reference in the store
+        // Render an input and stores its reference
         return HUI('input', { ref: store.setter('input') });
     }
 });
@@ -342,6 +342,19 @@ const AutofocusedInput = HUI.define('AutofocusedInput', {
 ## HUI.Fragment
 
 This is a symbol standing for `fragment`s which make it easier for you to render several things without adding an extra wrapper. They are usually useful in `JSX` usage:
+
+```jsx
+render(props) {
+    return (
+        <HUI.Fragment>
+            <h1>{props.title}</h1>
+            <p>{props.content}</p>
+        </HUI.Fragment>
+    );
+}
+```
+
+In non-JSX usage, you may use just arrays instead of `fragment`s to do such things. So, the example above is equal to this in non-JSX usage:
 
 ```js
 render(props) {
@@ -354,7 +367,7 @@ render(props) {
 
 ## HUI.Portal
 
-This is a symbol standing for `portal`s. `Portal`s let you render something elsewhere. For example:
+This is a symbol standing for `portal`s which let you render something elsewhere. For example:
 
 ```js
 // Define a dialog window component
@@ -377,13 +390,7 @@ HUI.define('DialogWindow', {
             // A toggle button
             HUI('button', { onclick: store.getHandler('toggle') }),
             // A paragraph somewhere else if state `on` is true
-            store.get('on') && (
-                HUI('p', {
-                    style: 'color: blue;'
-                }, [
-                    'Dialog window'
-                ])
-            )
+            store.get('on') && HUI('p', null, 'Dialog window')
         ];
     }
 });
