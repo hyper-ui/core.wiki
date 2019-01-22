@@ -27,7 +27,7 @@ Other arguments will be rendered as the children of the element or passed to the
 ## HUI.render
 
 ```ts
-function render(src: any, renderOptions?: RenderOptions): void;
+function render(src: any, options?: RenderOptions): void;
 ```
 
 This method renders `src` into real DOM node(s).
@@ -36,31 +36,31 @@ This method renders `src` into real DOM node(s).
 
 This argument tells what to be rendered. (See [rendering rules](#rendering-rules) for more information.)
 
-### renderOptions.parent
+### RenderOptions.parent
 
 This option indicates the parent node and is optional. (Default: `document.body`)
 
-### renderOptions.clear
+### RenderOptions.clear
 
 This is an optional boolean telling whether to clear the parent node before rendering. (Default: false)
 
-### renderOptions.sync
+### RenderOptions.sync
 
 This optional boolean tells whether to do rendering synchronously. (Default: false)
 
-### renderOptions.owner
+### RenderOptions.owner
 
 This optional option tells the owner virtual node. You may need this to link virtual nodes correctly.
 
-### renderOptions.context
+### RenderOptions.context
 
-This is an optional option which can be a [store object](#store-object) representing the initial context. (You may not need this parameter in most cases because you can use [`renderOptions.defaultContext`](renderoptionsdefaultcontext) to set initial context value pairs.)
+This is an optional option which can be a [store object](#store-object) representing the initial context. (You may not need this parameter in most cases because you can use [`defaultContext`](renderoptionsdefaultcontext) to set initial context value pairs.)
 
-### renderOptions.defaultContext
+### RenderOptions.defaultContext
 
 This is an optional object that represents default context value pairs.
 
-### renderOptions.contextHandlers
+### RenderOptions.contextHandlers
 
 This optional object tells the [handlers](#storehandle) which should be added to the context.
 
@@ -145,7 +145,7 @@ This property is an optional function. It will be called when something goes wro
 
 ##### this
 
-The `this` pointers will be bound to virtual node instances.
+The `this` pointers will be bound to virtual node instances. You may not need `this` in most cases.
 
 ##### props
 
