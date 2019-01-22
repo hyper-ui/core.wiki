@@ -1,6 +1,6 @@
 # API Reference
 
-Here is the API reference. (This doc uses some JSX code. If you feel hard to understand it, you can read [`JSX Usage`](JSX) first.)
+Here is the API reference.
 
 ## HUI
 
@@ -187,9 +187,12 @@ This handler lets you directly assign some properties of the node.
 
 This is a very special prop which you can use to get the real DOM node. You need to pass a callback to receive the reference. For example:
 
-```jsx
-// The input element will be printed in console
-<input ref={inputEle => console.log(inputEle)} />
+```js
+HUI('input', {
+    ref: (inputElement) => {
+        console.log(inputElement);
+    }
+});
 ```
 
 Please note that the callback will receive `undefined` when the element is destroyed, so be careful if your callback uses the reference directly.
@@ -321,7 +324,7 @@ This method accepts a callback and some optional arguments for it. The `callback
 
 One use case is doing DOM manipulations after the DOM objects are completely ready:
 
-```jsx
+```js
 // Define a component which renders an auto-focused input
 const AutofocusedInput = HUI.define('AutofocusedInput', {
     render(props, store) {
@@ -331,7 +334,7 @@ const AutofocusedInput = HUI.define('AutofocusedInput', {
             store.get('input').focus();
         });
         // Render an input and stores its reference in the store
-        return <input ref={store.setter('input')} />;
+        return HUI('input', { ref: store.setter('input') });
     }
 });
 ```
@@ -340,14 +343,12 @@ const AutofocusedInput = HUI.define('AutofocusedInput', {
 
 This is a symbol standing for `fragment`s which make it easier for you to render several things without adding an extra wrapper. They are usually useful in `JSX` usage:
 
-```jsx
+```js
 render(props) {
-    return (
-        <HUI.Fragment>
-            <h1>{props.title}</h1>
-            <p>{props.content}</p>
-        </HUI.Fragment>
-    );
+    return [
+        HUI('h1', null, props.title),
+        HUI('p', null, props.content)
+    ];
 }
 ```
 
@@ -355,7 +356,7 @@ render(props) {
 
 This is a symbol standing for `portal`s. `Portal`s let you render something elsewhere. For example:
 
-```jsx
+```js
 // Define a dialog window component
 HUI.define('DialogWindow', {
     // Declare `on` as a state
@@ -372,18 +373,18 @@ HUI.define('DialogWindow', {
     },
     // Renderer
     render(props, store) {
-        return (
-            <HUI.Fragment>
-                {/* A toggle button */}
-                <button onclick={store.getHandler('toggle')}>Toggle</button>
-                {/* A paragraph somewhere else if state `on` is true */}
-                {store.get('on') && (
-                    <HUI.Portal>
-                        <p style="color: blue;">[Dialog window]</p>
-                    </HUI.Portal>
-                )}
-            </HUI.Fragment>
-        );
+        return [
+            // A toggle button
+            HUI('button', { onclick: store.getHandler('toggle') }),
+            // A paragraph somewhere else if state `on` is true
+            store.get('on') && (
+                HUI('p', {
+                    style: 'color: blue;'
+                }, [
+                    'Dialog window'
+                ])
+            )
+        ];
     }
 });
 ```

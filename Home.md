@@ -92,7 +92,7 @@ or via unpkg:
 
 - [API Reference](API)
 - [JSX Usage](JSX)
-- [NPM](https://www.npmjs.com/package/@hyper-ui/core)
+- [NPM package](https://www.npmjs.com/package/@hyper-ui/core)
 - [Changelog](https://github.com/hyper-ui/core/blob/master/CHANGELOG.md)
 - [License (MIT)](https://github.com/hyper-ui/core/blob/master/LICENSE)
 

@@ -26,8 +26,6 @@ will be transformed into something like this: (assuming the JSX factory function
 const paragraph = HUI("p", { class: "para" }, "JSX");
 ```
 
-In a word, it depends on your own, but it is recommended to try JSX.
-
 ## Syntax
 
 As introduced at the beginning, JSX just brings an XML-like syntax sugar to JavaScript, so its syntax is `JavaScript+XML` in brief.
@@ -76,11 +74,11 @@ JSX is just a syntax sugar and it can not be directly run in browsers like plain
 
 ### Babel
 
-Babel is a compiler for next generation JavaScript. It can also transform JSX syntax with a plugin.
+`Babel` is a compiler for next generation JavaScript. It can also transform JSX syntax with a plugin.
 
-1. Install babel.
+1. Install `Babel`.
 
-2. Install a JSX transformer:
+2. Install the JSX transformer:
 
     ```bash
     npm i -D @babel/plugin-transform-react-jsx
@@ -106,15 +104,15 @@ Babel is a compiler for next generation JavaScript. It can also transform JSX sy
     }
     ```
 
-4. Use babel to transform your code.
+4. Use `Babel` to transform your code.
 
-For more information about babel, see [babeljs.io](https://babeljs.io).
+For more information about `Babel`, see [babeljs.io](https://babeljs.io).
 
 ### TypeScript
 
-TypeScript supports JSX out of the box.
+`TypeScript` supports JSX out of the box.
 
-1. Install TypeScript.
+1. Install `TypeScript` compiler.
 
 2. Set your `tsconfig.json` like this:
 
@@ -131,6 +129,6 @@ TypeScript supports JSX out of the box.
     }
     ```
 
-3. Compile your TypeScript code.
+3. Compile your `TypeScript` code.
 
-For more information about TypeScript, see [www.typescriptlang.org](https://www.typescriptlang.org).
+For more information about `TypeScript`, see [www.typescriptlang.org](https://www.typescriptlang.org).
