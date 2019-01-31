@@ -109,13 +109,71 @@ This is an array which contains some keys of the store of the component. When an
 
 This is an array which contains some keys of the context. When any context value matching one of the given keys changes, the component will be updated.
 
+#### desc.effects
+
+```ts
+function effectCallback(this: HNode, props: object, store: Store, context: Store): (() => void) | void;
+```
+
+This is an optional array which contains the effect callbacks that will be invoked after initialization. Each effect callback can do something like [`init`](#descinit) and it can returns a callback that will be invoked before [`clear`](#descclear). Usually, you can do something with side-effects in an effect callback and clear them in the returned one. For example,
+
+```js
+const Timer = HUI.define('Timer', {
+
+    state: ['time'],
+
+    defaultStore: { time: 0 },
+
+    effects: [
+        function timeEffectCallback(props, store) {
+            // Create a timer here,
+            const timerId = setInterval(store.inc, 1000, 'time');
+            // and clear it in the returned callback
+            return () => {
+                clearInterval(timerId);
+            }
+        }
+    ],
+
+    render(props, store) {
+        return store.get('time');
+    }
+
+});
+```
+
+Moreover, you can get more reusable effects by defining effect factories:
+
+```js
+// Define a time initializing effect factory
+function timeInitEffect(props, store) {
+    store.set('time', props.start || 0);
+}
+// Define a timer effect factory
+const timerEffect = (key, interval) => (props, store) => {
+    const timerId = setInterval(store.inc, interval, key);
+    return () => {
+        clearInterval(timerId);
+    };
+};
+// Use them in components
+const Timer = HUI.define('Timer', {
+    // ...
+    effects: [
+        timeInitEffect,
+        timerEffect('time', 1000)
+    ],
+    // ...
+});
+```
+
 #### desc.init
 
 ```ts
 function init(this: HNode, props: object, store: Store, context: Store): void;
 ```
 
-This property is an optional function. It will be called before the first render of the component to initialize the component. (e.g. store some initial values or fetch some data for the component.)
+This property is an optional function. It will be invoked before the first render of the component to initialize the component. (e.g. store some initial values or fetch some data for the component.)
 
 #### desc.render
 
@@ -131,7 +189,7 @@ This property is required and returns what to be rendered. Please remember that 
 function clear(this: HNode, props: object, store: Store, context: Store): void;
 ```
 
-This property is an optional function. It will be called when the component will be destroyed to do some clearing things. (e.g. clear the timers set in `init` or cancel unfinished data fetching started in `init`.)
+This property is an optional function. It will be invoked when the component will be destroyed to do some clearing things. (e.g. clear the timers set in `init` or cancel unfinished data fetching started in `init`.)
 
 #### desc.catch
 
@@ -139,7 +197,7 @@ This property is an optional function. It will be called when the component will
 function catch(this: HNode, err: any, props: object, store: Store, context: Store): any;
 ```
 
-This property is an optional function. It will be called when something goes wrong with the component. The first argument will be the error. In addition, what it returns will be rendered so that you can show some error messages. (Errors in `clear` will be printed in console instead of being passed to this method.)
+This property is an optional function. It will be invoked when something goes wrong with the component. The first argument will be the error. In addition, what it returns will be rendered so that you can show some error messages. (Errors in `clear` will be printed in console instead of being passed to this method.)
 
 #### Arguments explanation
 
@@ -406,7 +464,7 @@ By default, the children of the portal will be appended to `document.body`, but 
 function tick(callback: () => void): void;
 ```
 
-This is the ticking method which is used internally. It accepts a callback and let it be called later. The built-in one uses `requestAnimationFrame` to do this. You can use your own ticking method to override this to meet your needs.
+This is the ticking method which is used internally. It accepts a callback and let it be invoked later. The built-in one uses `requestAnimationFrame` to do this. You can use your own ticking method to override this to meet your needs.
 
 ## HUI.frameLimit
 
